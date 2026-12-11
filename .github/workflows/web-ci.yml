@@ -3,9 +3,9 @@ name: Web CI and Security Pipeline
 
 on:
   push:
-    branches: ["master"]
+    branches: ["main"]
   pull_request:
-    branches: ["master"]
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:
@@ -79,6 +79,7 @@ jobs:
         with:
           name: trivy-security-report
           path: trivy-report.json
+          if-no-files-found: ignore
 
       - name: Gitleaks Code Scan
         if: always()
